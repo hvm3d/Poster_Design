@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>مُهر — پوستر رویداد</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23070707'/%3E%3Crect x='5' y='5' width='22' height='22' fill='none' stroke='%23d08a45' stroke-width='1.5'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="header">
+    <a class="brand" href="#top">
+      <span class="seal" aria-hidden="true">م</span>
+      <span>
+        <strong>مُهر</strong>
+        <small>PRINT STUDIO</small>
+      </span>
+    </a>
+    <nav class="nav">
+      <a href="#brief">سفارش</a>
+      <a href="#stage">چاپ</a>
+      <a href="#close">تحویل</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="opener" id="opener">
+    <section class="hero">
+      <div class="hero-light" aria-hidden="true">
+        <div class="orb" id="orb"></div>
+      </div>
+      <div class="hero-copy">
+        <p class="kicker" id="kicker">استودیوی پوستر</p>
+        <div class="headline">
+          <h1 id="hero-line">پوستر را بگو.</h1>
+        </div>
+        <span class="rule" id="rule" aria-hidden="true"></span>
+        <p class="lead" id="lead">حال‌وهوای رویداد را بنویس و پوسترت را بساز.</p>
+        <p class="scroll-hint" id="hint"><i></i>برای رونمایی اسکرول کن</p>
+      </div>
+
+      <form class="order" id="brief">
+        <h2>سفارش</h2>
+        <p class="hint">نام و تاریخ و محل را دقیق بنویس. حال‌وهوا، رنگ و نوع رویداد را در پرامپت بگو.</p>
+        <div class="field">
+          <label for="title">نام رویداد</label>
+          <input id="title" name="title" value="گرداب" autocomplete="off" required>
+        </div>
+        <div class="row">
+          <div class="field">
+            <label for="date">تاریخ</label>
+            <input id="date" name="date" value="۱۸ دی" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="place">محل</label>
+            <input id="place" name="place" value="سینما فرهنگ" autocomplete="off">
+          </div>
+        </div>
+        <div class="field">
+          <label for="prompt">پرامپت حال‌وهوا</label>
+          <textarea id="prompt" name="prompt">تاریک، مه‌آلود، سینمایی، سرمه‌ای و مسی</textarea>
+        </div>
+        <div class="chips" aria-label="نمونه‌های آماده">
+          <button type="button" data-title="گرداب" data-date="۱۸ دی" data-place="سینما فرهنگ" data-prompt="تاریک، مه‌آلود، سینمایی، سرمه‌ای و مسی">فیلم</button>
+          <button type="button" data-title="شب‌نوا" data-date="۲۱ اسفند" data-place="تالار وحدت" data-prompt="کنسرت شب، پرانرژی، مشکی و زرد">کنسرت</button>
+          <button type="button" data-title="سکوت" data-date="۵ فروردین" data-place="گالری اثر" data-prompt="مینیمال، ساده، سفید، نمایشگاه">نمایشگاه</button>
+        </div>
+        <button class="solid" type="submit">ساخت پوستر</button>
+        <div class="reading" id="reading" hidden>
+          <p class="reading-kicker">خوانش پرامپت</p>
+          <ul>
+            <li><span>حال‌وهوا</span><b id="read-mood"></b></li>
+            <li><span>رنگ</span><b id="read-color"></b></li>
+            <li><span>چیدمان</span><b id="read-layout"></b></li>
+            <li><span>نوع</span><b id="read-kind"></b></li>
+          </ul>
+          <p class="reading-note" id="read-note"></p>
+        </div>
+        <p class="status" id="status" role="status"></p>
+      </form>
+    </section>
+    </section>
+
+    <section class="theater" id="stage" aria-label="رونمایی و چاپ پوستر">
+      <div class="theater-sticky">
+        <div class="rig">
+          <div class="sheet">
+            <span class="tick tl"></span>
+            <span class="tick tr"></span>
+            <span class="tick bl"></span>
+            <span class="tick br"></span>
+            <div class="sheet-inner">
+              <canvas id="poster" width="900" height="1273" aria-label="پیش‌نمایش پوستر"></canvas>
+              <div class="print-light" aria-hidden="true"></div>
+            </div>
+          </div>
+        </div>
+        <div class="dock">
+          <div class="print-progress" role="progressbar" aria-label="پیشرفت چاپ" aria-valuenow="0">
+            <p class="pct" id="pct">۰<small>%</small></p>
+            <p class="pass-label" id="print-pass">زمینه</p>
+          </div>
+          <div class="dock-copy">
+            <h2 id="meta-title">گرداب</h2>
+            <p class="sub" id="meta-sub"></p>
+          </div>
+          <p class="quiet"><span id="meta-swatch"></span> · <span id="meta-layout"></span></p>
+          <div class="stack" inert>
+            <button class="solid" id="download" type="button">دریافت</button>
+            <button class="ghost" id="reflow" type="button">چیدمان</button>
+            <a class="ghost" href="#brief">اصلاح</a>
+          </div>
+        </div>
+        <div class="meter" aria-hidden="true"><span><i></i></span><span><i></i></span><span><i></i></span></div>
+      </div>
+    </section>
+
+    <section class="close" id="close">
+      <p class="kicker">تحویل</p>
+      <h2>اگر راضی نیست، بگو تا دوباره چاپ شود.</h2>
+      <ul class="points">
+        <li>
+          <strong>متن دقیق</strong>
+          <span>نام، تاریخ و محل همان‌طور که نوشته شده روی پوستر می‌نشیند.</span>
+        </li>
+        <li>
+          <strong>پرامپت</strong>
+          <span>کلمه‌های حال‌وهوا رنگ و چیدمان را عوض می‌کنند، نه املای عنوان را.</span>
+        </li>
+        <li>
+          <strong>اسکرول</strong>
+          <span>با اسکرول پایین، زمینه، تصویر، عنوان و جزئیات به‌ترتیب چاپ می‌شوند. با برگشت اسکرول، چاپ به مرحلهٔ قبلی برمی‌گردد.</span>
+        </li>
+      </ul>
+      <div class="foot">
+        <span>مُهر — نمونهٔ ارائهٔ درس گرافیک</span>
+        <span>همین پوشه را ببر. برای اجرا اینترنت لازم نیست.</span>
+      </div>
+    </section>
+  </main>
+
+  <div class="spot" id="spot" aria-hidden="true"></div>
+  <script src="js/poster.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
